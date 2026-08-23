@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLTPLAY ישראל — רשת הגיימינג</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#07090c;color:#f4f1ea;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;letter-spacing:.05px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:
+radial-gradient(circle at 12% 8%,#d8b46a0d 0,transparent 22%),
+radial-gradient(circle at 88% 32%,#72e7ee08 0,transparent 25%),
+linear-gradient(115deg,transparent 0 48%,#ffffff02 48% 49%,transparent 49% 100%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.035;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:100px 100px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+:root{--cyan:#72e7ee;--gold:#d8b46a;--gold2:#f2d99b;--red:#b92f4d;--violet:#7665b8;--lime:#b8d66a;--panel:#0b0e13;--panel2:#11151b;--muted:#8d929a;--line:#252a31}
+.top{height:70px;position:fixed;top:0;right:0;left:0;z-index:20;background:rgba(7,9,12,.9);backdrop-filter:blur(24px);border-bottom:1px solid #292d33;display:flex;align-items:center;padding:0 4%;gap:22px;box-shadow:0 8px 45px #000a}
+.logo{width:115px;height:48px;display:flex;align-items:center}.logo svg{width:115px;height:48px}
+.search{flex:1;max-width:440px;background:#0c0f14;border:1px solid #2a2e35;border-radius:10px;color:#eeeae2;padding:11px 15px;outline:none;box-shadow:inset 0 1px #ffffff05}
+.search:focus{border-color:#00b9d0}.topnav{display:flex;gap:18px;color:#aeb6c1;font-size:14px}.topnav a{color:inherit;text-decoration:none}.topnav a:hover{color:#fff}
+.profile{margin-right:auto;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#00e5ff,#7a2cff);display:grid;place-items:center;font-weight:900}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:22px;max-width:1450px;margin:auto;padding:92px 24px 40px}
+.sidebar,.rightbar{position:sticky;top:88px;height:max-content}.side-card,.widget,.composer,.post,.hero,.event{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.side-card{padding:12px;background:linear-gradient(145deg,#0d1015,#090b0f);border-color:#2b3036;box-shadow:0 18px 40px #0006}.side-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#aeb6c1;text-decoration:none;font-size:14px}.side-item:hover,.side-item.active{background:#171d26;color:white}.side-item.active{box-shadow:inset -2px 0 var(--cyan)}
+.side-title{font-size:11px;color:#626d7b;margin:18px 12px 8px;font-weight:bold}
+.main{min-width:0}.hero{padding:30px;overflow:hidden;position:relative;background:
+radial-gradient(circle at 82% 18%,#d8b46a12 0,transparent 25%),
+radial-gradient(circle at 68% 90%,#72e7ee08 0,transparent 30%),
+linear-gradient(135deg,#0c0f14,#11151a 55%,#121013);margin-bottom:18px;border-color:#34383e;box-shadow:0 20px 60px #0009,inset 0 1px #ffffff08}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;left:-80px;bottom:-110px;background:#ff315744;filter:blur(50px)}
+.hero h1{font-size:clamp(34px,5vw,58px);margin:0 0 8px;letter-spacing:-2px;text-shadow:0 8px 30px #000}.hero h1:after{content:" / IL";color:var(--gold2);font-size:.45em;letter-spacing:2px}.hero p{color:#b7c0cb;max-width:650px;line-height:1.65;margin:0 0 18px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 11px;border-radius:20px;background:#17202a;border:1px solid #26313d;color:#c8d0d8;font-size:12px}.chip.hot{border-color:#00aabd;color:#baf8ff}
+.composer{padding:14px;margin-bottom:18px}.composer-row{display:flex;gap:12px;align-items:center}.composer input{flex:1;background:#171c24;border:1px solid #252d38;border-radius:10px;padding:12px;color:#fff}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.primary{background:linear-gradient(90deg,#c49a4c,#f0d58e);color:#17130b;box-shadow:0 8px 25px #d8b46a1c}.dark{background:#1a2029;color:#dfe6ed}
+.post{padding:18px;margin-bottom:14px;background:linear-gradient(145deg,#0e1116,#0a0d12);box-shadow:0 18px 40px #0007;position:relative;overflow:hidden}.post:before{content:"";position:absolute;top:0;right:0;width:70px;height:2px;background:linear-gradient(90deg,var(--gold),var(--cyan))}.post-head{display:flex;align-items:center;gap:10px}.post-name{font-weight:bold}.handle{color:#6f7b89;font-size:12px}.time{margin-right:auto;color:#65707d;font-size:11px}.post-text{line-height:1.65;color:#d8dde4;margin:14px 0}.game-card{border:1px solid #263746;border-radius:11px;padding:14px;background:linear-gradient(120deg,#13171d,#0c1015);display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:inset 0 0 30px #d8b46a05}.game-name{font-weight:900;font-size:18px}.rank{font-size:12px;color:#7eeeff}.actions{display:flex;gap:8px;margin-top:12px}.actions button{background:transparent;border:1px solid #252e39;color:#9ea9b5;padding:8px 12px;border-radius:8px;cursor:pointer}.actions button:hover{border-color:#00b9d0;color:#fff}
+.widget{padding:15px;margin-bottom:14px;background:linear-gradient(145deg,#0d1015,#090b0f);border-color:#2b3036;box-shadow:0 18px 40px #0006}.widget h3{margin:0 0 12px;font-size:15px}.trend,.player,.event{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1c232d}.trend:last-child,.player:last-child{border-bottom:0}.num{width:25px;color:#586371;font-weight:bold}.small-avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2b3140,#00a7bb);display:grid;place-items:center;font-size:13px}.player strong{font-size:13px}.player span{display:block;color:#6f7b89;font-size:11px;margin-top:3px}.follow{margin-right:auto;border:1px solid #2b3743;background:none;color:#c5ced7;border-radius:7px;padding:6px 9px;font-size:11px}
+.event{border:0;padding:9px 0}.event-date{width:42px;text-align:center;background:#171e27;border-radius:8px;padding:6px;font-size:11px}.event-date b{display:block;font-size:17px;color:#d8b46a}.event div:last-child{font-size:12px}.event small{color:#727e8b}
+.footer{text-align:center;color:#505b68;padding:30px}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:720px){.top{padding:0 12px}.topnav{display:none}.layout{display:block;padding:82px 12px 30px}.sidebar{display:none}.search{max-width:none}.profile{display:none}.hero{padding:20px}.composer-row .btn{display:none}}
+
+.identity{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}.identity-box{background:#0a1119;border:1px solid #243342;border-radius:10px;padding:11px}.identity-box b{display:block;font-size:18px}.identity-box span{color:#657585;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.neon-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);margin-left:6px}
+.rank-pill{display:inline-block;border:1px solid #5d4ab3;background:#211b3d;color:#cfc5ff;border-radius:20px;padding:5px 9px;font-size:10px}
+.section-kicker{font-size:10px;color:#637181;letter-spacing:2px;margin-bottom:8px}
+@media(max-width:720px){.identity{grid-template-columns:1fr 1fr}.identity-box:last-child{grid-column:1/-1}}
+
+.platforms{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.platform{padding:8px 12px;border:1px solid #30343a;background:#0c1015;border-radius:9px;font-size:12px;color:#cbd0d6;cursor:pointer}.platform:hover,.platform.active{border-color:#b99451;color:#fff;box-shadow:0 0 18px #d8b46a12}
+.filterbar{display:flex;gap:8px;overflow:auto;padding-bottom:8px;margin:8px 0 14px}.filter{white-space:nowrap;border:1px solid #222e3a;background:#0b1118;color:#8e9aa7;border-radius:20px;padding:8px 12px;cursor:pointer}.filter.active{background:#102631;border-color:#00b9d0;color:#d9fbff}
+.platform-tag{font-size:10px;padding:4px 7px;border-radius:6px;background:#151d27;border:1px solid #293643;color:#b7c2cc}.platform-tag.pc{color:#b9ff68}.platform-tag.ps{color:#77aaff}.platform-tag.xbox{color:#77ff9a}.platform-tag.switch{color:#ff7676}
+.feature-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:12px;margin-bottom:18px}.feature{padding:18px;border:1px solid #253442;border-radius:13px;background:linear-gradient(135deg,#0d1820,#11101a);min-height:145px}.feature h3{margin:0 0 7px}.feature p{margin:0;color:#8996a4;font-size:13px;line-height:1.55}.feature strong{color:#fff}.platform-big{font-size:27px;font-weight:900;margin:8px 0}
+@media(max-width:720px){.feature-grid{grid-template-columns:1fr}}
+
+.passport,.squad,.live-games,.arena-card,.vote-card{background:linear-gradient(145deg,#0d1117,#090c11);border:1px solid #30343a;border-radius:15px;box-shadow:0 20px 50px #0008}
+.passport{padding:20px;margin-bottom:18px;position:relative;overflow:hidden}.passport:after{content:"V";position:absolute;left:20px;bottom:-55px;font-size:170px;font-weight:900;color:#d8b46a08}.passport-top{display:flex;align-items:center;gap:14px}.passport-avatar{width:66px;height:66px;border-radius:16px;display:grid;place-items:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,#171b22,#c49a4c);color:#fff;box-shadow:0 8px 25px #0008}.passport-label{font-size:9px;letter-spacing:2px;color:#8e949c}.passport h2{margin:4px 0;font-size:23px}.passport p{margin:0;color:#7f8790;font-size:12px}.verified{color:#72e7ee}.rep{margin-right:auto;text-align:left}.rep span{display:block;font-size:8px;letter-spacing:2px;color:#777f88}.rep b{font-size:32px;color:#d8b46a}.rep small{color:#6d747c}.passport-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}.passport-grid>div{padding:11px;background:#0a0d12;border:1px solid #20262d;border-radius:9px}.passport-grid span{display:block;font-size:8px;letter-spacing:1.5px;color:#68717b;margin-bottom:5px}.passport-grid b{font-size:11px;color:#d9dde1}.passport-actions{display:flex;gap:8px;margin-top:12px}.squad{padding:18px;margin-bottom:18px}.squad-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.squad h2{margin:0}.squad p{margin:5px 0 0;color:#707983;font-size:12px}.player-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.player-card{display:flex;align-items:center;gap:10px;padding:11px;background:#0b0f14;border:1px solid #242b32;border-radius:10px}.big-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:11px;display:grid;place-items:center;font-weight:900}.a1{background:linear-gradient(135deg,#244f62,#0d1118)}.a2{background:linear-gradient(135deg,#5b394a,#111018)}.a3{background:linear-gradient(135deg,#526026,#10130d)}.a4{background:linear-gradient(135deg,#4a3c65,#100e15)}.player-card b{display:block;font-size:13px}.player-card span{display:block;color:#7c8792;font-size:10px;margin-top:2px}.player-card em{display:block;color:#a9b0b8;font-style:normal;font-size:9px;margin-top:4px}.player-card button{margin-right:auto;background:#121820;border:1px solid #2b343d;color:#d7dce0;border-radius:7px;padding:6px 8px;font-size:10px;cursor:pointer}.player-card button:hover{border-color:#d8b46a}.live-games{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;padding:1px;margin-bottom:18px;overflow:hidden}.live-game{padding:15px;background:#0c1015}.live-game b{display:block;font-size:12px}.live-game span{display:block;color:#737d87;font-size:10px;margin:6px 0}.live-game strong{font-size:8px;color:#b8d66a;letter-spacing:1px}.arena-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:18px}.arena-card{padding:18px}.arena-card h2{margin:9px 0 5px}.arena-card p{color:#7f8891;font-size:11px;min-height:30px}.arena-card.featured{background:radial-gradient(circle at 90% 0,#d8b46a0e,transparent 40%),linear-gradient(145deg,#15130f,#0c1015)}.arena-badge{color:#d8b46a;font-size:9px;letter-spacing:1.5px}.arena-meta{display:flex;gap:8px;flex-wrap:wrap;color:#9ca3aa;font-size:9px;margin:12px 0}.vote-card{padding:18px;margin-bottom:18px;display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}.vote-card h2{margin:0 0 7px}.vote-card p{color:#78818a;font-size:12px;line-height:1.5}.vote{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #20262c}.vote:last-child{border-bottom:0}.vote b{display:block;font-size:11px}.vote span{display:block;color:#6e7882;font-size:9px;margin-top:4px}.vote button{background:#0d1319;border:1px solid #2c343d;color:#cfd4d9;border-radius:7px;padding:6px 10px;cursor:pointer}.vote button.voted{background:#d8b46a;color:#17130b;border-color:#d8b46a}@media(max-width:900px){.live-games{grid-template-columns:repeat(3,1fr)}.arena-grid{grid-template-columns:1fr 1fr}.arena-card.featured{grid-column:1/-1}}@media(max-width:720px){.passport-grid,.player-grid,.vote-card,.arena-grid{grid-template-columns:1fr}.passport-top{align-items:flex-start}.rep{margin-right:auto}.live-games{grid-template-columns:1fr 1fr}.squad-head{align-items:flex-start;gap:10px}.squad-head .btn{white-space:nowrap}.player-card{min-width:0}}
+
+.auth-overlay{position:fixed;inset:0;background:rgba(3,5,8,.88);backdrop-filter:blur(18px);z-index:100;display:grid;place-items:center;padding:20px}
+.auth-box{width:min(520px,100%);background:linear-gradient(145deg,#12161c,#090c11);border:1px solid #3a3b3e;border-radius:20px;padding:28px;box-shadow:0 30px 100px #000d}.auth-brand{font-size:11px;letter-spacing:4px;color:#d8b46a}.auth-box h2{font-size:30px;margin:8px 0}.auth-box p{color:#858d96;font-size:13px;line-height:1.6}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid input,.form-grid select{width:100%;box-sizing:border-box;background:#0b0f14;border:1px solid #2a3037;color:#eee;border-radius:9px;padding:12px}.choice-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.choice{border:1px solid #2b323a;background:#0b1015;color:#b9c0c7;border-radius:9px;padding:9px 11px;cursor:pointer}.choice.selected{border-color:#d8b46a;background:#18150e;color:#f2d99b}.modal{position:fixed;inset:0;display:none;place-items:center;background:#0009;backdrop-filter:blur(10px);z-index:90;padding:20px}.modal.show{display:grid}.modal-box{width:min(600px,100%);background:#0c1015;border:1px solid #33383e;border-radius:18px;padding:22px;box-shadow:0 30px 100px #000d}.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:#8f969e;font-size:24px;cursor:pointer}.nav-active{color:#f0d58e!important}.toast{position:fixed;bottom:22px;left:22px;background:#11161d;border:1px solid #343b43;color:#eee;padding:12px 16px;border-radius:10px;box-shadow:0 15px 40px #0009;z-index:120;display:none}.empty{padding:28px;text-align:center;color:#747e88;border:1px dashed #2b3239;border-radius:12px}.user-chip{display:flex;align-items:center;gap:7px}.user-mini{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#c49a4c,#171b22);display:grid;place-items:center;font-size:9px;font-weight:900}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.auth-box{padding:20px}}
+</style>
+</head>
+<body>
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-box">
+    <div class="auth-brand">VOLTPLAY / ISRAEL</div>
+    <h2>ברוכים הבאים לבית של הגיימינג הישראלי.</h2>
+    <p>צור Gamer ID, בחר את הפלטפורמות והמשחקים שלך, ומצא שחקנים ישראלים שמתאימים לך.</p>
+    <div class="form-grid">
+      <input id="regName" placeholder="Gamertag" value="HORN BORN">
+      <select id="regPlatform"><option>🖥️ PC</option><option>🎮 PlayStation</option><option>🟢 Xbox</option><option>🔴 Switch</option></select>
+    </div>
+    <div class="section-kicker" style="margin-top:16px">CHOOSE YOUR GAMES</div>
+    <div class="choice-row" id="gameChoices">
+      <button class="choice selected" onclick="toggleChoice(this)">VALORANT</button>
+      <button class="choice" onclick="toggleChoice(this)">FORTNITE</button>
+      <button class="choice" onclick="toggleChoice(this)">EA FC</button>
+      <button class="choice" onclick="toggleChoice(this)">CALL OF DUTY</button>
+      <button class="choice" onclick="toggleChoice(this)">MINECRAFT</button>
+      <button class="choice" onclick="toggleChoice(this)">GTA</button>
+    </div>
+    <button class="btn primary" style="width:100%;margin-top:10px" onclick="createProfile()">כניסה ל־VOLTPLAY →</button>
+    <p style="font-size:10px;margin-top:12px">גרסת MVP לבדיקה. אין כאן עדיין חשבון ענן אמיתי או תשלומים.</p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="logo" aria-label="VOLTPLAY Israel">
+    <svg viewBox="0 0 130 52">
+      <defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#00e5ff"/><stop offset="1" stop-color="#ff3157"/></linearGradient></defs>
+      <path d="M20 13h20c7 0 12 5 14 11l4 13c2 7-6 12-11 7l-8-7H21l-8 7c-5 5-13 0-11-7l4-13c2-6 7-11 14-11Z" fill="#10151d" stroke="url(#g)" stroke-width="3"/>
+      <path d="M22 21v13M15.5 27.5h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="45" cy="24" r="2.5" fill="#00e5ff"/><circle cx="51" cy="30" r="2.5" fill="#ff3157"/>
+      <path d="M78 11l8 8 8-8 5 5-8 8 8 8-5 5-8-8-8 8-5-5 8-8-8-8Z" fill="url(#g)"/>
+      <text x="75" y="48" fill="#dce8ef" font-size="9" font-weight="bold" letter-spacing="2">ISRAEL</text>
+    </svg>
+  </div>
+  <input class="search" id="search" placeholder="חפש שחקנים, משחקים, קלאנים ופוסטים...">
+  <nav class="topnav"><a href="#">פיד</a><a href="#players">שחקנים</a><a href="#events">אירועים</a><a href="#clans">קלאנים</a></nav>
+  <div class="profile"><div class="avatar">HB</div><span>הפרופיל שלי</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-card">
+    <a class="side-item active" href="#">⌂ <span>הפיד שלי</span></a>
+    <a class="side-item" href="#players">◉ <span>שחקנים</span></a>
+    <a class="side-item" href="#clans">♜ <span>קלאנים וקהילות</span></a>
+    <a class="side-item" href="#events">◷ <span>אירועים וטורנירים</span></a>
+    <a class="side-item" href="#">◈ <span>קליפים</span></a>
+    <a class="side-item" href="#">✦ <span>חברים למשחק</span></a>
+    <div class="side-title">לפי פלטפורמה</div>
+    <a class="side-item" href="#">🖥️ קהילת PC ישראל</a>
+    <a class="side-item" href="#">🔵 PlayStation IL</a>
+    <a class="side-item" href="#">🟢 Xbox Israel</a>
+    <a class="side-item" href="#">🔴 Switch ישראל</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+  <div class="chips">
+    <span class="chip hot">🇮🇱 GAMERS FIRST</span>
+    <span class="chip">🖥️ PC</span><span class="chip">🎮 PlayStation</span>
+    <span class="chip">🟢 Xbox</span><span class="chip">🔴 Switch</span>
+  </div>
+  <h1>לא משנה במה אתה משחק.<br><span style="color:var(--gold2)">יש לך מקום כאן.</span></h1>
+  <p>VOLTPLAY היא הבית הדיגיטלי של הגיימינג הישראלי — מוצאים Squad, מכירים גיימרים, בונים קלאנים, משתתפים בטורנירים ומפתחים Gamer ID משלך.</p>
+  <div class="identity">
+    <div class="identity-box"><b>2,481</b><span>גיימרים מחוברים עכשיו</span></div>
+    <div class="identity-box"><b>642</b><span>מחפשים Squad</span></div>
+    <div class="identity-box"><b>1,806</b><span>משחקים הערב</span></div>
+  </div>
+</section>
+
+<div class="section-kicker">GAMER PASSPORT / YOUR IDENTITY</div>
+<section class="passport">
+  <div class="passport-top">
+    <div class="passport-avatar">HB</div>
+    <div>
+      <div class="passport-label">VOLTPLAY GAMER ID</div>
+      <h2>HORN BORN <span class="verified">✓</span></h2>
+      <p>🇮🇱 ישראל • 🟢 מחובר עכשיו • Competitive</p>
+    </div>
+    <div class="rep"><span>REPUTATION</span><b>94</b><small>/100</small></div>
+  </div>
+  <div class="passport-grid">
+    <div><span>PLATFORMS</span><b>🖥️ PC &nbsp; 🎮 PS5</b></div>
+    <div><span>MAIN GAMES</span><b>VALORANT • Fortnite • GTA</b></div>
+    <div><span>STYLE</span><b>Competitive + Chill</b></div>
+    <div><span>BADGES</span><b>🏆 Clutch • 🤝 Team Player • 🌙 Night Gamer</b></div>
+  </div>
+  <div class="passport-actions">
+    <button class="btn primary" onclick="alert('Gamer ID נפתח לעריכה')">ערוך Gamer ID</button>
+    <button class="btn dark" onclick="alert('הפרופיל שותף!')">↗ שתף פרופיל</button>
+  </div>
+</section>
+
+<div class="section-kicker">FIND YOUR SQUAD / LIVE MATCHMAKING</div>
+<section class="squad">
+  <div class="squad-head">
+    <div><h2>🎮 מי משחק איתך עכשיו?</h2><p>שחקנים ישראלים שמתאימים להעדפות שלך.</p></div>
+    <button class="btn primary" onclick="findSquad()">מצא לי Squad</button>
+  </div>
+  <div class="player-grid" id="squadGrid">
+    <div class="player-card"><div class="big-avatar a1">NO</div><div><b>NoamFPS</b><span>VALORANT • Ascendant</span><em>🖥️ PC • 🟢 מחפש Duo</em></div><button onclick="joinPlayer(this)">הצטרף</button></div>
+    <div class="player-card"><div class="big-avatar a2">MA</div><div><b>MayaGG</b><span>Fortnite • Champion</span><em>🎮 PS5 • 🟢 מחפשת Squad</em></div><button onclick="joinPlayer(this)">הצטרף</button></div>
+    <div class="player-card"><div class="big-avatar a3">OR</div><div><b>OriRush</b><span>EA FC • Elite</span><em>🎮 Xbox • 🟢 מחפש Rivals</em></div><button onclick="joinPlayer(this)">הצטרף</button></div>
+    <div class="player-card"><div class="big-avatar a4">DA</div><div><b>DaniCreates</b><span>Apex Legends • Master</span><em>🖥️ PC • 🟢 מחפש Trio</em></div><button onclick="joinPlayer(this)">הצטרף</button></div>
+  </div>
+</section>
+
+<div class="section-kicker">ISRAEL IS PLAYING NOW</div>
+<section class="live-games">
+  <div class="live-game"><b>VALORANT</b><span>384 ישראלים</span><strong>🟢 LIVE</strong></div>
+  <div class="live-game"><b>FORTNITE</b><span>291 ישראלים</span><strong>🟢 LIVE</strong></div>
+  <div class="live-game"><b>EA FC</b><span>267 ישראלים</span><strong>🟢 LIVE</strong></div>
+  <div class="live-game"><b>CALL OF DUTY</b><span>221 ישראלים</span><strong>🟢 LIVE</strong></div>
+  <div class="live-game"><b>MINECRAFT</b><span>184 ישראלים</span><strong>🟢 LIVE</strong></div>
+</section>
+
+<div class="section-kicker">VOLTPLAY ARENA / THIS WEEK</div>
+<section class="arena-grid">
+  <div class="arena-card featured">
+    <div class="arena-badge">🏆 VOLT CUP #01</div><h2>Valorant Israel</h2>
+    <p>64 קבוצות • אונליין • פתוח לקהילה</p>
+    <div class="arena-meta"><span>שישי 20:00</span><span>🏆 פרסים</span><span>🇮🇱 IL</span></div>
+    <button class="btn primary" onclick="alert('ההרשמה ל-VOLT CUP נפתחה!')">הרשמה לטורניר</button>
+  </div>
+  <div class="arena-card"><div class="arena-badge">🎮 COMMUNITY NIGHT</div><h2>PS5 vs Xbox</h2><p>ערב קהילה פתוח לכל הרמות.</p><div class="arena-meta"><span>28 אוג׳</span><span>21:00</span></div><button class="btn dark">פרטים</button></div>
+  <div class="arena-card"><div class="arena-badge">⛏️ OPEN SERVER</div><h2>Minecraft IL</h2><p>שרת קהילה ישראלי • 120 מקומות.</p><div class="arena-meta"><span>30 אוג׳</span><span>20:30</span></div><button class="btn dark">הצטרף</button></div>
+</section>
+
+<div class="section-kicker">GAMERS FIRST / YOU DECIDE</div>
+<section class="vote-card">
+  <div><h2>❤️ מה אתם רוצים שנבנה?</h2><p>VOLTPLAY לא מחליטה לבד. הקהילה מצביעה ואנחנו בונים.</p></div>
+  <div class="votes">
+    <div class="vote"><div><b>🎙️ Voice Rooms</b><span>1,284 הצבעות</span></div><button onclick="vote(this)">הצבע</button></div>
+    <div class="vote"><div><b>🏆 מערכת טורנירים</b><span>976 הצבעות</span></div><button onclick="vote(this)">הצבע</button></div>
+    <div class="vote"><div><b>🎮 Squad Finder 2.0</b><span>842 הצבעות</span></div><button onclick="vote(this)">הצבע</button></div>
+  </div>
+</section>
+
+<div class="section-kicker">COMMUNITY FEED / ISRAEL</div>
+<section class="composer">
+ <div class="composer-row"><div class="avatar">HB</div><input id="postInput" placeholder="מה קורה בעולם הגיימינג שלך? שתף את הקהילה..."><button class="btn primary" onclick="publish()">פרסם</button></div>
+</section>
+<section class="post">
+ <div class="post-head"><div class="small-avatar">NO</div><div><div class="post-name">NoamFPS <span class="handle">@noamfps</span></div><div class="handle">שחקן תחרותי • תל אביב • <span class="platform-tag pc">PC</span></div></div><div class="time">לפני 12 דק׳</div></div>
+ <div class="post-text">מישהו מחפש duo ל־Valorant הערב? אני Ascendant ומעדיף משחק רגוע עם תקשורת טובה 🎧</div>
+ <div class="game-card"><div><div class="game-name">VALORANT</div><div class="rank">Ascendant • Competitive • 20:30</div></div><button class="btn dark" onclick="alert('בקשת הצטרפות נשלחה!')">אני בפנים</button></div>
+ <div class="actions"><button>♡ 34</button><button>💬 8</button><button>↗ שתף</button></div>
+</section>
+</main>
+
+<aside class="rightbar">
+<section class="widget">
+ <h3>🔥 מה חם בישראל</h3>
+ <div class="trend"><span class="num">01</span><div><b>#ValorantIL</b><br><small>1,284 פוסטים</small></div></div>
+ <div class="trend"><span class="num">02</span><div><b>#LFG</b><br><small>906 פוסטים</small></div></div>
+ <div class="trend"><span class="num">03</span><div><b>#EldenRing</b><br><small>741 פוסטים</small></div></div>
+ <div class="trend"><span class="num">04</span><div><b>#PS5Israel</b><br><small>512 פוסטים</small></div></div>
+</section>
+
+<section class="widget" id="players">
+ <h3>🎮 שחקנים שכדאי להכיר</h3>
+ <div class="player"><div class="small-avatar">OR</div><div><strong>OriRush</strong><span>Fortnite • Champion</span></div><button class="follow">עקוב</button></div>
+ <div class="player"><div class="small-avatar">MA</div><div><strong>MayaGG</strong><span>Valorant • Immortal</span></div><button class="follow">עקוב</button></div>
+ <div class="player"><div class="small-avatar">YT</div><div><strong>YoniTech</strong><span>PC Builder • Creator</span></div><button class="follow">עקוב</button></div>
+</section>
+
+<section class="widget" id="events">
+ <h3>🏆 מה קורה השבוע</h3>
+ <div class="event"><div class="event-date"><b>26</b>אוג׳</div><div><b>VOLT CUP #4</b><br><small>Valorant • אונליין</small></div></div>
+ <div class="event"><div class="event-date"><b>28</b>אוג׳</div><div><b>IL Minecraft Night</b><br><small>קהילה פתוחה • 21:00</small></div></div>
+ <div class="event"><div class="event-date"><b>30</b>אוג׳</div><div><b>LAN North</b><br><small>חיפה • 64 משתתפים</small></div></div>
+</section>
+</aside>
+</div>
+<footer class="footer">VOLTPLAY ISRAEL • קהילה שנבנית עבור גיימרים בישראל</footer>
+
+<script>
+function findSquad(){
+ const grid=document.getElementById('squadGrid');
+ grid.animate([{opacity:.45,transform:'scale(.99)'},{opacity:1,transform:'scale(1)'}],{duration:500});
+ setTimeout(()=>alert('מצאנו 12 שחקנים ישראלים שמתאימים לפרופיל שלך!'),350);
+}
+function joinPlayer(btn){
+ btn.textContent='נשלח ✓';btn.disabled=true;btn.style.color='#b8d66a';btn.style.borderColor='#b8d66a';
+}
+function vote(btn){
+ if(btn.classList.contains('voted'))return;
+ btn.classList.add('voted');btn.textContent='הצבעת ✓';
+}
+function publish(){
+ const input=document.getElementById('postInput'),text=input.value.trim();
+ if(!text){alert('כתוב משהו לפני הפרסום 🙂');return}
+ const post=document.createElement('section');post.className='post';
+ post.innerHTML='<div class="post-head"><div class="small-avatar">HB</div><div><div class="post-name">HORN BORN <span class="handle">@me</span></div><div class="handle">פורסם עכשיו • <span class="platform-tag pc">PC</span></div></div><div class="time">עכשיו</div></div><div class="post-text"></div><div class="actions"><button>♡ 0</button><button>💬 0</button><button>↗ שתף</button></div>';
+ post.querySelector('.post-text').textContent=text;
+ document.querySelector('.main').insertBefore(post,document.querySelector('.composer').nextElementSibling);input.value='';
+}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())alert('מחפש בתוך VOLTPLAY: '+e.target.value.trim())});
+</script>
+
+<div class="modal" id="profileModal"><div class="modal-box">
+  <div class="modal-head"><div><div class="section-kicker">GAMER PASSPORT</div><h2 id="modalName">HORN BORN</h2></div><button class="close" onclick="closeModal('profileModal')">×</button></div>
+  <div class="passport-grid"><div><span>PLATFORM</span><b id="modalPlatform">🖥️ PC</b></div><div><span>GAMES</span><b id="modalGames">VALORANT</b></div><div><span>STATUS</span><b>🟢 Online</b></div><div><span>REPUTATION</span><b>94 / 100</b></div></div>
+</div></div>
+<div class="modal" id="squadModal"><div class="modal-box">
+  <div class="modal-head"><div><div class="section-kicker">SQUAD MATCHMAKER</div><h2>מצאנו התאמות עבורך</h2></div><button class="close" onclick="closeModal('squadModal')">×</button></div>
+  <div id="matchResults" class="player-grid" style="margin-top:15px"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const VP={
+  name: localStorage.getItem('vp_name')||'HORN BORN',
+  platform: localStorage.getItem('vp_platform')||'🖥️ PC',
+  games: localStorage.getItem('vp_games')||'VALORANT'
+};
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__t);window.__t=setTimeout(()=>t.style.display='none',2400)}
+function toggleChoice(el){el.classList.toggle('selected')}
+function createProfile(){
+  const name=document.getElementById('regName').value.trim()||'Gamer';
+  const platform=document.getElementById('regPlatform').value;
+  const games=[...document.querySelectorAll('#gameChoices .selected')].map(x=>x.textContent).join(' • ')||'VALORANT';
+  localStorage.setItem('vp_name',name);localStorage.setItem('vp_platform',platform);localStorage.setItem('vp_games',games);
+  VP.name=name;VP.platform=platform;VP.games=games;
+  document.getElementById('authOverlay').style.display='none';
+  syncProfile(); toast('Gamer ID נוצר בהצלחה 🇮🇱');
+}
+function syncProfile(){
+  const n=document.getElementById('topUser');if(n)n.textContent=VP.name;
+  const a=document.getElementById('topAvatar');if(a)a.textContent=VP.name.slice(0,2).toUpperCase();
+  const mn=document.getElementById('modalName');if(mn)mn.textContent=VP.name;
+  const mp=document.getElementById('modalPlatform');if(mp)mp.textContent=VP.platform;
+  const mg=document.getElementById('modalGames');if(mg)mg.textContent=VP.games;
+}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function findSquad(){
+  const results=[
+    ['NO','NoamFPS','VALORANT • Ascendant','🖥️ PC • 🟢 Duo'],
+    ['MA','MayaGG','Fortnite • Champion','🎮 PS5 • 🟢 Squad'],
+    ['OR','OriRush','EA FC • Elite','🟢 Xbox • 🟢 Rivals'],
+    ['DA','DaniCreates','Apex Legends • Master','🖥️ PC • 🟢 Trio']
+  ];
+  document.getElementById('matchResults').innerHTML=results.map(r=>`<div class="player-card"><div class="big-avatar">${r[0]}</div><div><b>${r[1]}</b><span>${r[2]}</span><em>${r[3]}</em></div><button onclick="toast('בקשת הצטרפות נשלחה ✓');this.textContent='נשלח'">הצטרף</button></div>`).join('');
+  openModal('squadModal');
+}
+function joinPlayer(btn){btn.textContent='נשלח ✓';btn.disabled=true;toast('בקשת הצטרפות נשלחה')}
+function vote(btn){if(btn.classList.contains('voted'))return;btn.classList.add('voted');btn.textContent='הצבעת ✓';toast('הקול שלך נשמר — תודה!')}
+function publish(){
+ const input=document.getElementById('postInput'); if(!input)return;
+ const text=input.value.trim(); if(!text){toast('כתוב משהו לפני הפרסום');return}
+ const post=document.createElement('section');post.className='post';
+ post.innerHTML=`<div class="post-head"><div class="small-avatar">${VP.name.slice(0,2).toUpperCase()}</div><div><div class="post-name">${VP.name} <span class="handle">@me</span></div><div class="handle">פורסם עכשיו • <span class="platform-tag pc">${VP.platform}</span></div></div><div class="time">עכשיו</div></div><div class="post-text"></div><div class="actions"><button>♡ 0</button><button>💬 0</button><button>↗ שתף</button></div>`;
+ post.querySelector('.post-text').textContent=text;
+ input.closest('.composer').after(post);input.value='';toast('הפוסט פורסם לקהילה');
+}
+function showProfile(){openModal('profileModal')}
+document.addEventListener('DOMContentLoaded',()=>{
+  if(localStorage.getItem('vp_name'))document.getElementById('authOverlay').style.display='none';
+  syncProfile();
+  document.querySelectorAll('.nav a,.side-item').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('הניווט מוכן לגרסה המלאה')}));
+});
+</script>
+</body>
+</html>
